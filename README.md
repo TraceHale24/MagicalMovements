@@ -30,7 +30,7 @@ src/app/                    screens (Expo Router)
   park/[parkId].tsx         map, fastest pick, sortable list
   bathroom/[id].tsx         details and reviews
   rate/[id].tsx             rating form (modal)
-src/components/             ParkMap (SVG), Stars, FeatureChips
+src/components/             ParkMap (real map on iOS/Android, drawn SVG map on web), Stars, FeatureChips
 src/data/
   parks.ts                  walkway graphs for each park (nodes and edges, in meters)
   mockBathrooms.ts          sample restrooms and seed ratings
@@ -54,6 +54,12 @@ If you edit `mockBathrooms.ts`, run `npm run seed:sql` to regenerate `seed.sql`.
 
 The schema allows anonymous ratings for now. Once you add sign-in, change the `anyone can rate` policy to require `auth.uid()`.
 
+## Maps
+
+- iOS uses Apple Maps and Android uses Google Maps, through `react-native-maps`. Pins, your location and the route are drawn on top. The globe button switches to satellite view.
+- Web has no real map: it uses the drawn map in `ParkMap.web.tsx`.
+- Expo Go and iOS need no map key. **Android store builds** need a Google Maps key: enable "Maps SDK for Android" in Google Cloud, then set `GOOGLE_MAPS_API_KEY` in `.env`. `app.config.js` passes it to the build.
+
 ## Data caveats
 
 Restroom names, positions and the walkway graphs are **approximate sample data**. Before launch:
@@ -64,7 +70,7 @@ Restroom names, positions and the walkway graphs are **approximate sample data**
 
 ## Next steps
 
-- Real map tiles (`react-native-maps`) under the walkway overlay.
+- Import park walkways and restroom locations from OpenStreetMap so pins and routes match the real map.
 - Sign-in (Supabase Auth) to tie ratings to users and limit spam.
 - Live "line right now" reports that expire after about 30 minutes.
 - Builds for the stores with EAS: `npx eas-cli@latest build`.
