@@ -1,13 +1,42 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { repository } from '@/data';
 import { MOCK_BATHROOMS } from '@/data/mockBathrooms';
 import { PARKS } from '@/data/parks';
+import { resolveStartPark } from '@/lib/startPark';
 import { colors } from '@/lib/theme';
 
+/**
+ * Launch screen. Jumps straight to the park you're in (by GPS) or the last park you
+ * used; the park picker only shows when neither is known, e.g. on first launch.
+ */
 export default function Home() {
+  const [resolving, setResolving] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    resolveStartPark().then((id) => {
+      if (cancelled) return;
+      if (id) router.replace({ pathname: '/park/[parkId]', params: { parkId: id } });
+      else setResolving(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (resolving) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator color="#7048E8" />
+        <Text style={styles.loadingText}>Finding your park…</Text>
+      </View>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -22,7 +51,7 @@ export default function Home() {
                 <Pressable
                   key={p.id}
                   accessibilityRole="button"
-                  onPress={() => router.push({ pathname: '/park/[parkId]', params: { parkId: p.id } })}
+                  onPress={() => router.replace({ pathname: '/park/[parkId]', params: { parkId: p.id } })}
                   style={({ pressed }) => [styles.card, { backgroundColor: p.color, opacity: pressed ? 0.85 : 1 }]}
                 >
                   <View style={styles.iconBubble}>
@@ -49,6 +78,8 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: colors.bg },
+  loadingText: { color: colors.muted, fontSize: 14 },
   content: { padding: 20, paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' },
   kicker: { fontSize: 12, fontWeight: '800', letterSpacing: 1.5, color: '#7048E8', marginTop: 8 },
   title: { fontSize: 30, fontWeight: '800', color: colors.text, marginTop: 6, lineHeight: 36 },

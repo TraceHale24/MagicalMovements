@@ -3,10 +3,12 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FeatureChips } from '@/components/FeatureChips';
+import { ParkSwitcher } from '@/components/ParkSwitcher';
 import { ParkMap } from '@/components/ParkMap';
 import { Stars } from '@/components/Stars';
 import { getPark } from '@/data/parks';
 import { useParkData } from '@/lib/DataContext';
+import { saveLastPark } from '@/lib/startPark';
 import { rankBathrooms, Route } from '@/lib/routing';
 import { colors, fmtDist, fmtMin } from '@/lib/theme';
 import { useUserLocation } from '@/lib/useUserLocation';
@@ -28,7 +30,8 @@ export default function ParkScreen() {
   const { parkId, focus } = useLocalSearchParams<{ parkId: string; focus?: string }>();
   const park = getPark(parkId);
   if (!park) return <Text style={{ padding: 20 }}>Park not found.</Text>;
-  return <ParkView park={park} focus={focus} />;
+  // Keyed by park so switching parks starts with a fresh selection and sort.
+  return <ParkView key={park.id} park={park} focus={focus} />;
 }
 
 function ParkView({ park, focus }: { park: Park; focus?: string }) {
@@ -37,6 +40,10 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
   const [sort, setSort] = useState<SortMode>('fastest');
   const [filters, setFilters] = useState<BathroomFeature[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(focus ?? null);
+
+  useEffect(() => {
+    saveLastPark(park.id);
+  }, [park.id]);
 
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   // "Route here" from a detail screen arrives as a new `focus` param: select it and scroll up to the map.
@@ -68,6 +75,7 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
     <>
       <Stack.Screen options={{ title: park.name, headerTitleStyle: { color: park.color, fontWeight: '800' } }} />
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
+        <ParkSwitcher current={park.id} />
         {loading && !bathrooms.length ? (
           <ActivityIndicator style={{ marginTop: 60 }} color={park.color} />
         ) : error ? (
