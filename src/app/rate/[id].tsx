@@ -35,7 +35,9 @@ export default function RateScreen() {
         userName: name.trim() || undefined,
       });
       bump();
-      router.back();
+      // Opened from a link there may be no screen to go back to, so fall back to the restroom.
+      if (router.canGoBack()) router.back();
+      else router.replace({ pathname: '/bathroom/[id]', params: { id } });
     } catch (e: any) {
       setError(e?.message ?? 'Could not save your rating.');
       setSaving(false);

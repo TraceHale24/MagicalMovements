@@ -46,7 +46,7 @@ supabase/seed.sql           restrooms generated from the mock data
 ## Hooking up Supabase
 
 1. Create a Supabase project.
-2. In the SQL editor, run `supabase/migrations/0001_init.sql`, then `supabase/seed.sql`.
+2. In the SQL editor, run `supabase/migrations/0001_init.sql`, then `0002_api_grants.sql`, then `supabase/seed.sql`.
 3. Copy `.env.example` to `.env` and fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
 4. Restart `npx expo start --clear`. The app switches to Supabase automatically; no screen code changes.
 
