@@ -1,0 +1,64 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { repository } from '@/data';
+import { MOCK_BATHROOMS } from '@/data/mockBathrooms';
+import { PARKS } from '@/data/parks';
+import { colors } from '@/lib/theme';
+
+export default function Home() {
+  return (
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.kicker}>MAGICAL MOVEMENTS</Text>
+        <Text style={styles.title}>Find the fastest restroom in the park.</Text>
+        <Text style={styles.sub}>Pick your park to see every restroom, how people rate them, and the quickest way there.</Text>
+
+        <View style={styles.grid}>
+          {PARKS.map((p) => {
+            const count = MOCK_BATHROOMS.filter((b) => b.parkId === p.id).length;
+            return (
+                <Pressable
+                  key={p.id}
+                  accessibilityRole="button"
+                  onPress={() => router.push({ pathname: '/park/[parkId]', params: { parkId: p.id } })}
+                  style={({ pressed }) => [styles.card, { backgroundColor: p.color, opacity: pressed ? 0.85 : 1 }]}
+                >
+                  <View style={styles.iconBubble}>
+                    <Ionicons name={p.icon as keyof typeof Ionicons.glyphMap} size={22} color={p.color} />
+                  </View>
+                  <Text style={styles.cardTitle}>{p.name}</Text>
+                  <Text style={styles.cardSub}>{repository.kind === 'mock' ? `${count} restrooms` : 'Restrooms'}</Text>
+                  <Ionicons name="arrow-forward" size={18} color="#fff" style={styles.arrow} />
+                </Pressable>
+            );
+          })}
+        </View>
+
+        {repository.kind === 'mock' && (
+          <View style={styles.note}>
+            <Ionicons name="information-circle-outline" size={16} color={colors.muted} />
+            <Text style={styles.noteText}>Using sample data. Restroom locations are approximate until the Supabase database is connected.</Text>
+          </View>
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: colors.bg },
+  content: { padding: 20, paddingBottom: 40, maxWidth: 720, width: '100%', alignSelf: 'center' },
+  kicker: { fontSize: 12, fontWeight: '800', letterSpacing: 1.5, color: '#7048E8', marginTop: 8 },
+  title: { fontSize: 30, fontWeight: '800', color: colors.text, marginTop: 6, lineHeight: 36 },
+  sub: { fontSize: 15, color: colors.muted, marginTop: 8, lineHeight: 21 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 24 },
+  card: { flexGrow: 1, flexBasis: '45%', minHeight: 150, borderRadius: 20, padding: 16, justifyContent: 'flex-end' },
+  iconBubble: { position: 'absolute', top: 16, left: 16, width: 40, height: 40, borderRadius: 20, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  cardTitle: { color: '#fff', fontSize: 18, fontWeight: '800' },
+  cardSub: { color: 'rgba(255,255,255,0.85)', fontSize: 13, marginTop: 2 },
+  arrow: { position: 'absolute', top: 18, right: 16 },
+  note: { flexDirection: 'row', gap: 8, marginTop: 24, padding: 12, borderRadius: 12, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
+  noteText: { flex: 1, fontSize: 12, color: colors.muted, lineHeight: 17 },
+});
