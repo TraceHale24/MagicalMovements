@@ -11,7 +11,7 @@ import { BathroomRepository } from './repository';
 
 type BathroomRow = {
   id: string; park_id: Bathroom['parkId']; name: string; land: string; description: string;
-  x: number; y: number; node_id: string; features: Bathroom['features'];
+  x: number; y: number; features: Bathroom['features']; osm_id: string | null;
 };
 type RatingRow = {
   id: string; bathroom_id: string; overall: number; cleanliness: number; wait_minutes: number;
@@ -24,7 +24,7 @@ type SummaryRow = {
 
 const toBathroom = (r: BathroomRow): Bathroom => ({
   id: r.id, parkId: r.park_id, name: r.name, land: r.land, description: r.description,
-  x: r.x, y: r.y, nodeId: r.node_id, features: r.features ?? [],
+  x: r.x, y: r.y, features: r.features ?? [], osmId: r.osm_id ?? undefined,
 });
 const toRating = (r: RatingRow): Rating => ({
   id: r.id, bathroomId: r.bathroom_id, overall: r.overall, cleanliness: r.cleanliness,

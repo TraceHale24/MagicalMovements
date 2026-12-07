@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FeatureChips } from '@/components/FeatureChips';
 import { ParkSwitcher } from '@/components/ParkSwitcher';
 import { ParkMap } from '@/components/ParkMap';
@@ -92,6 +92,10 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
               onSetLocation={loc.setManual}
             />
 
+            <Text style={styles.credit} onPress={() => Linking.openURL('https://www.openstreetmap.org/copyright')} accessibilityRole="link">
+              Paths and restrooms © OpenStreetMap contributors
+            </Text>
+
             <View style={styles.locRow}>
               <Ionicons name={loc.source === 'gps' ? 'navigate' : loc.source === 'manual' ? 'pin' : 'walk-outline'} size={14} color={colors.user} />
               <Text style={styles.locText}>
@@ -180,6 +184,7 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 48, gap: 12, maxWidth: 720, width: '100%', alignSelf: 'center' },
   error: { color: colors.bad, padding: 20 },
+  credit: { fontSize: 10, color: colors.muted, textAlign: 'right', marginTop: -8, textDecorationLine: 'underline' },
   locRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: -4 },
   locText: { flex: 1, fontSize: 12, color: colors.muted },
   reset: { fontSize: 12, fontWeight: '700', color: colors.user },

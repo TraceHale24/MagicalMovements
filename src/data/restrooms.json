@@ -1,0 +1,791 @@
+[
+ {
+  "id": "mk-osm-node-2436648057",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Auntie Gravity's Galactic Goodies",
+  "land": "Tomorrowland",
+  "description": "By Auntie Gravity's Galactic Goodies in Tomorrowland.",
+  "x": 161.2,
+  "y": -58.3,
+  "features": [
+   "changing-table"
+  ],
+  "osmId": "node/2436648057"
+ },
+ {
+  "id": "mk-osm-node-790040405",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Caribe Bazaar",
+  "land": "Adventureland",
+  "description": "By Caribe Bazaar in Adventureland.",
+  "x": -343.2,
+  "y": -156.9,
+  "features": [
+   "changing-table",
+   "large"
+  ],
+  "osmId": "node/790040405"
+ },
+ {
+  "id": "mk-osm-node-1684284718",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Casey Jr. Splash 'N' Soak Station",
+  "land": "Fantasyland",
+  "description": "By Casey Jr. Splash 'N' Soak Station in Fantasyland.",
+  "x": 265,
+  "y": 182.7,
+  "features": [],
+  "osmId": "node/1684284718"
+ },
+ {
+  "id": "mk-osm-node-3015897596",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Critter Co-Op",
+  "land": "Frontierland",
+  "description": "By Critter Co-Op in Frontierland.",
+  "x": -431.8,
+  "y": 18.7,
+  "features": [],
+  "osmId": "node/3015897596"
+ },
+ {
+  "id": "mk-osm-node-2436648064",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Disney Clothiers",
+  "land": "Main Street, U.S.A.",
+  "description": "By Disney Clothiers in Main Street, U.S.A.",
+  "x": -36.5,
+  "y": -173.8,
+  "features": [],
+  "osmId": "node/2436648064"
+ },
+ {
+  "id": "mk-osm-node-3015866558",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Enchanted Tales with Belle",
+  "land": "Fantasyland",
+  "description": "By Enchanted Tales with Belle in Fantasyland.",
+  "x": -10,
+  "y": 155.3,
+  "features": [],
+  "osmId": "node/3015866558"
+ },
+ {
+  "id": "mk-osm-node-2436648073",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Fairytale Garden",
+  "land": "Fantasyland",
+  "description": "Inside Fairytale Garden in Fantasyland. May be for its guests only.",
+  "x": 103.5,
+  "y": 37.9,
+  "features": [],
+  "osmId": "node/2436648073"
+ },
+ {
+  "id": "mk-osm-way-296374353",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Gaston's Tavern",
+  "land": "Fantasyland",
+  "description": "By Gaston's Tavern in Fantasyland.",
+  "x": 79.4,
+  "y": 235.1,
+  "features": [
+   "companion"
+  ],
+  "osmId": "way/296374353"
+ },
+ {
+  "id": "mk-osm-node-770198056",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Island Supply by Sunglass Hut",
+  "land": "Adventureland",
+  "description": "By Island Supply by Sunglass Hut in Adventureland.",
+  "x": -166.2,
+  "y": -82.8,
+  "features": [],
+  "osmId": "node/770198056"
+ },
+ {
+  "id": "mk-osm-way-296326379",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Joffrey's Revive",
+  "land": "Tomorrowland",
+  "description": "By Joffrey's Revive in Tomorrowland.",
+  "x": 291.8,
+  "y": -109.6,
+  "features": [
+   "companion",
+   "changing-table"
+  ],
+  "osmId": "way/296326379"
+ },
+ {
+  "id": "mk-osm-node-540914925",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Main Street Chamber of Commerce - Package Pickup",
+  "land": "Main Street, U.S.A.",
+  "description": "Inside Main Street Chamber of Commerce - Package Pickup in Main Street, U.S.A. May be for its guests only.",
+  "x": -54.9,
+  "y": -280.4,
+  "features": [
+   "companion",
+   "changing-table",
+   "large"
+  ],
+  "osmId": "node/540914925"
+ },
+ {
+  "id": "mk-osm-way-296377685",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Pet Cemetery",
+  "land": "Fantasyland",
+  "description": "Inside Pet Cemetery in Fantasyland. May be for its guests only.",
+  "x": -131.4,
+  "y": 120.7,
+  "features": [],
+  "osmId": "way/296377685"
+ },
+ {
+  "id": "mk-osm-way-1136888082",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near The Barnstormer",
+  "land": "Tomorrowland",
+  "description": "By The Barnstormer in Tomorrowland.",
+  "x": 338.6,
+  "y": 114.4,
+  "features": [],
+  "osmId": "way/1136888082"
+ },
+ {
+  "id": "mk-osm-node-1307107788",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near The Plaza Restaurant",
+  "land": "Tomorrowland",
+  "description": "By The Plaza Restaurant in Tomorrowland.",
+  "x": 53.3,
+  "y": -172.1,
+  "features": [],
+  "osmId": "node/1307107788"
+ },
+ {
+  "id": "mk-osm-node-2436648081",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Tiana's Bayou Adventure",
+  "land": "Frontierland",
+  "description": "By Tiana's Bayou Adventure in Frontierland.",
+  "x": -380.7,
+  "y": 42.9,
+  "features": [],
+  "osmId": "node/2436648081"
+ },
+ {
+  "id": "mk-osm-node-2436648039",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Tortuga Tavern",
+  "land": "Adventureland",
+  "description": "By Tortuga Tavern in Adventureland.",
+  "x": -308.5,
+  "y": -95.1,
+  "features": [
+   "companion"
+  ],
+  "osmId": "node/2436648039"
+ },
+ {
+  "id": "mk-osm-node-6253846001",
+  "parkId": "magic-kingdom",
+  "name": "Restrooms near Town Square Theater",
+  "land": "Main Street, U.S.A.",
+  "description": "By Town Square Theater in Main Street, U.S.A.",
+  "x": 52.1,
+  "y": -344.6,
+  "features": [],
+  "osmId": "node/6253846001"
+ },
+ {
+  "id": "ep-osm-node-2436679482",
+  "parkId": "epcot",
+  "name": "Germany Restrooms",
+  "land": "World Showcase",
+  "description": "By Germany Pavilion in World Showcase.",
+  "x": 203.7,
+  "y": -801.8,
+  "features": [
+   "changing-table"
+  ],
+  "osmId": "node/2436679482"
+ },
+ {
+  "id": "ep-osm-way-295286585",
+  "parkId": "epcot",
+  "name": "Restrooms near Atmo 4",
+  "land": "World Celebration",
+  "description": "By Atmo 4 in World Celebration.",
+  "x": -115.7,
+  "y": -184.5,
+  "features": [],
+  "osmId": "way/295286585"
+ },
+ {
+  "id": "ep-osm-way-805284649",
+  "parkId": "epcot",
+  "name": "Restrooms near Crêpes À Emporter by La Crêperie de Paris",
+  "land": "World Showcase",
+  "description": "By Crêpes À Emporter by La Crêperie de Paris in World Showcase.",
+  "x": -423.2,
+  "y": -731.9,
+  "features": [],
+  "osmId": "way/805284649"
+ },
+ {
+  "id": "ep-osm-way-782273950",
+  "parkId": "epcot",
+  "name": "Restrooms near Gateway Gifts",
+  "land": "World Celebration",
+  "description": "By Gateway Gifts in World Celebration.",
+  "x": 46.4,
+  "y": 38.8,
+  "features": [],
+  "osmId": "way/782273950"
+ },
+ {
+  "id": "ep-osm-way-532896765",
+  "parkId": "epcot",
+  "name": "Restrooms near Germany Pavilion",
+  "land": "World Showcase",
+  "description": "By Germany Pavilion in World Showcase.",
+  "x": 242.6,
+  "y": -859.4,
+  "features": [],
+  "osmId": "way/532896765"
+ },
+ {
+  "id": "ep-osm-way-295589765",
+  "parkId": "epcot",
+  "name": "Restrooms near Heritage Manor Gifts",
+  "land": "World Showcase",
+  "description": "By Heritage Manor Gifts in World Showcase.",
+  "x": -40.7,
+  "y": -885.6,
+  "features": [],
+  "osmId": "way/295589765"
+ },
+ {
+  "id": "ep-osm-way-779707909",
+  "parkId": "epcot",
+  "name": "Restrooms near ImageWorks",
+  "land": "World Nature",
+  "description": "By ImageWorks in World Nature.",
+  "x": -209.7,
+  "y": -258.6,
+  "features": [
+   "companion"
+  ],
+  "osmId": "way/779707909"
+ },
+ {
+  "id": "ep-osm-node-3554804044",
+  "parkId": "epcot",
+  "name": "Restrooms near Jardin de Fiestas",
+  "land": "World Showcase",
+  "description": "By Jardin de Fiestas in World Showcase.",
+  "x": 137.1,
+  "y": -387.2,
+  "features": [],
+  "osmId": "node/3554804044"
+ },
+ {
+  "id": "ep-osm-node-593870620",
+  "parkId": "epcot",
+  "name": "Restrooms near Katsura Grill",
+  "land": "World Showcase",
+  "description": "By Katsura Grill in World Showcase.",
+  "x": -89.2,
+  "y": -874.9,
+  "features": [],
+  "osmId": "node/593870620"
+ },
+ {
+  "id": "ep-osm-node-787904186",
+  "parkId": "epcot",
+  "name": "Restrooms near Mexico Pavilion",
+  "land": "World Showcase",
+  "description": "By Mexico Pavilion in World Showcase.",
+  "x": 154,
+  "y": -357.2,
+  "features": [],
+  "osmId": "node/787904186"
+ },
+ {
+  "id": "ep-osm-node-11998250926",
+  "parkId": "epcot",
+  "name": "Restrooms near Mickey and Friends",
+  "land": "World Celebration",
+  "description": "By Mickey and Friends in World Celebration.",
+  "x": -58.5,
+  "y": -188.6,
+  "features": [],
+  "osmId": "node/11998250926"
+ },
+ {
+  "id": "ep-osm-node-1329743808",
+  "parkId": "epcot",
+  "name": "Restrooms near Mission: SPACE Advanced Training Lab",
+  "land": "World Discovery",
+  "description": "By Mission: SPACE Advanced Training Lab in World Discovery.",
+  "x": 288.2,
+  "y": -36.3,
+  "features": [],
+  "osmId": "node/1329743808"
+ },
+ {
+  "id": "ep-osm-node-1337418395",
+  "parkId": "epcot",
+  "name": "Restrooms near Morocco Pavilion",
+  "land": "World Showcase",
+  "description": "By Morocco Pavilion in World Showcase.",
+  "x": -255,
+  "y": -776,
+  "features": [
+   "changing-table"
+  ],
+  "osmId": "node/1337418395"
+ },
+ {
+  "id": "ep-osm-node-565299088",
+  "parkId": "epcot",
+  "name": "Restrooms near Norway Pavilion",
+  "land": "World Showcase",
+  "description": "By Norway Pavilion in World Showcase.",
+  "x": 247.6,
+  "y": -502.8,
+  "features": [],
+  "osmId": "node/565299088"
+ },
+ {
+  "id": "ep-osm-way-782273955",
+  "parkId": "epcot",
+  "name": "Restrooms near Project Tomorrow: Inventing the Wonders of the Future",
+  "land": "World Celebration",
+  "description": "By Project Tomorrow: Inventing the Wonders of the Future in World Celebration.",
+  "x": 43.9,
+  "y": -3.6,
+  "features": [],
+  "osmId": "way/782273955"
+ },
+ {
+  "id": "ep-osm-node-4865216871",
+  "parkId": "epcot",
+  "name": "Restrooms near San Angel Inn Restaurante",
+  "land": "World Showcase",
+  "description": "By San Angel Inn Restaurante in World Showcase.",
+  "x": 227.7,
+  "y": -409,
+  "features": [
+   "companion"
+  ],
+  "osmId": "node/4865216871"
+ },
+ {
+  "id": "ep-osm-node-13404480039",
+  "parkId": "epcot",
+  "name": "Restrooms near Spaceship Earth",
+  "land": "World Celebration",
+  "description": "Inside Spaceship Earth in World Celebration. May be for its guests only.",
+  "x": -47.9,
+  "y": -4.7,
+  "features": [
+   "changing-table",
+   "large"
+  ],
+  "osmId": "node/13404480039"
+ },
+ {
+  "id": "ep-osm-node-13686688733",
+  "parkId": "epcot",
+  "name": "Restrooms near Starbucks",
+  "land": "World Celebration",
+  "description": "Inside Starbucks in World Celebration. May be for its guests only.",
+  "x": 85.9,
+  "y": -91.3,
+  "features": [
+   "changing-table"
+  ],
+  "osmId": "node/13686688733"
+ },
+ {
+  "id": "ep-osm-node-1329743806",
+  "parkId": "epcot",
+  "name": "Restrooms near Sunshine Seasons",
+  "land": "World Nature",
+  "description": "By Sunshine Seasons in World Nature.",
+  "x": -259,
+  "y": -197.2,
+  "features": [],
+  "osmId": "node/1329743806"
+ },
+ {
+  "id": "ep-osm-way-939572687",
+  "parkId": "epcot",
+  "name": "Restrooms near Swirled Showcase",
+  "land": "World Showcase",
+  "description": "By Swirled Showcase in World Showcase.",
+  "x": -94.5,
+  "y": -366.5,
+  "features": [],
+  "osmId": "way/939572687"
+ },
+ {
+  "id": "ep-osm-node-2993332946",
+  "parkId": "epcot",
+  "name": "Restrooms near The American Adventure",
+  "land": "World Showcase",
+  "description": "By The American Adventure in World Showcase.",
+  "x": 47.7,
+  "y": -903.2,
+  "features": [],
+  "osmId": "node/2993332946"
+ },
+ {
+  "id": "ep-osm-node-1332846138",
+  "parkId": "epcot",
+  "name": "Restrooms near The Crown & Crest",
+  "land": "World Showcase",
+  "description": "By The Crown & Crest in World Showcase.",
+  "x": -265.6,
+  "y": -472.3,
+  "features": [],
+  "osmId": "node/1332846138"
+ },
+ {
+  "id": "ep-osm-way-295316204",
+  "parkId": "epcot",
+  "name": "Restrooms near The Fry Basket",
+  "land": "World Celebration",
+  "description": "By The Fry Basket in World Celebration.",
+  "x": 114.6,
+  "y": -185.2,
+  "features": [],
+  "osmId": "way/295316204"
+ },
+ {
+  "id": "ep-osm-node-1329743809",
+  "parkId": "epcot",
+  "name": "Restrooms near Turtle Talk with Crush",
+  "land": "World Nature",
+  "description": "By Turtle Talk with Crush in World Nature.",
+  "x": -176.4,
+  "y": 35.2,
+  "features": [],
+  "osmId": "node/1329743809"
+ },
+ {
+  "id": "ep-osm-node-2991095966",
+  "parkId": "epcot",
+  "name": "Restrooms near United Kingdom Pavilion",
+  "land": "World Showcase",
+  "description": "By United Kingdom Pavilion in World Showcase.",
+  "x": -242.2,
+  "y": -499.8,
+  "features": [],
+  "osmId": "node/2991095966"
+ },
+ {
+  "id": "ep-osm-node-3306925049",
+  "parkId": "epcot",
+  "name": "Restrooms near Via Napoli Ristorante e Pizzeria",
+  "land": "World Showcase",
+  "description": "Inside Via Napoli Ristorante e Pizzeria in World Showcase. May be for its guests only.",
+  "x": 142.3,
+  "y": -907.8,
+  "features": [],
+  "osmId": "node/3306925049"
+ },
+ {
+  "id": "hs-osm-way-340515877",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Beauty and the Beast - Live on Stage",
+  "land": "Sunset Boulevard",
+  "description": "By Beauty and the Beast - Live on Stage in Sunset Boulevard.",
+  "x": -20.6,
+  "y": 279.1,
+  "features": [],
+  "osmId": "way/340515877"
+ },
+ {
+  "id": "hs-osm-node-2985065689",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Celebrity 5 & 10",
+  "land": "Hollywood Boulevard",
+  "description": "By Celebrity 5 & 10 in Hollywood Boulevard.",
+  "x": 24.4,
+  "y": 148,
+  "features": [],
+  "osmId": "node/2985065689"
+ },
+ {
+  "id": "hs-osm-node-2436693363",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Hyperion Theater",
+  "land": "Echo Lake",
+  "description": "By Hyperion Theater in Echo Lake.",
+  "x": -34.6,
+  "y": -31.7,
+  "features": [],
+  "osmId": "node/2436693363"
+ },
+ {
+  "id": "hs-osm-node-8343395857",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Legends of Hollywood",
+  "land": "Sunset Boulevard",
+  "description": "By Legends of Hollywood in Sunset Boulevard.",
+  "x": -5.8,
+  "y": 155.7,
+  "features": [],
+  "osmId": "node/8343395857"
+ },
+ {
+  "id": "hs-osm-node-13735095299",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Mickey Shorts Theater",
+  "land": "Echo Lake",
+  "description": "Inside Mickey Shorts Theater in Echo Lake. May be for its guests only.",
+  "x": 54,
+  "y": -91.8,
+  "features": [
+   "companion",
+   "changing-table"
+  ],
+  "osmId": "node/13735095299"
+ },
+ {
+  "id": "hs-osm-node-6562303390",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Milk Stand",
+  "land": "Star Wars: Galaxy's Edge",
+  "description": "By Milk Stand in Star Wars: Galaxy's Edge.",
+  "x": -266.6,
+  "y": -254,
+  "features": [
+   "companion",
+   "large"
+  ],
+  "osmId": "node/6562303390"
+ },
+ {
+  "id": "hs-osm-node-5657073591",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Movieland Memorabilia",
+  "land": "Hollywood Boulevard",
+  "description": "By Movieland Memorabilia in Hollywood Boulevard.",
+  "x": 114.1,
+  "y": 120.8,
+  "features": [],
+  "osmId": "node/5657073591"
+ },
+ {
+  "id": "hs-osm-way-118106693",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Rock Around the Shop",
+  "land": "Sunset Boulevard",
+  "description": "By Rock Around the Shop in Sunset Boulevard.",
+  "x": -109.5,
+  "y": 267.7,
+  "features": [],
+  "osmId": "way/118106693"
+ },
+ {
+  "id": "hs-osm-node-576725847",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Star Tours: The Adventures Continue",
+  "land": "Grand Avenue",
+  "description": "By Star Tours: The Adventures Continue in Grand Avenue.",
+  "x": 37.7,
+  "y": -170.5,
+  "features": [],
+  "osmId": "node/576725847"
+ },
+ {
+  "id": "hs-osm-node-789916069",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Toy Story Mania!",
+  "land": "Pixar Place",
+  "description": "By Toy Story Mania! in Pixar Place.",
+  "x": -147.5,
+  "y": -44.5,
+  "features": [],
+  "osmId": "node/789916069"
+ },
+ {
+  "id": "hs-osm-node-6562303389",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Toydarian Toymaker",
+  "land": "Star Wars: Galaxy's Edge",
+  "description": "By Toydarian Toymaker in Star Wars: Galaxy's Edge.",
+  "x": -151.4,
+  "y": -276.2,
+  "features": [],
+  "osmId": "node/6562303389"
+ },
+ {
+  "id": "hs-osm-way-530748301",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Unfairly Ever After",
+  "land": "Sunset Boulevard",
+  "description": "By Unfairly Ever After in Sunset Boulevard.",
+  "x": -129.6,
+  "y": 369.1,
+  "features": [
+   "changing-table"
+  ],
+  "osmId": "way/530748301"
+ },
+ {
+  "id": "hs-osm-node-582919383",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Voyage of the Little Mermaid",
+  "land": "Animation Courtyard",
+  "description": "By Voyage of the Little Mermaid in Animation Courtyard.",
+  "x": -158.6,
+  "y": 108,
+  "features": [],
+  "osmId": "node/582919383"
+ },
+ {
+  "id": "hs-osm-node-13093256801",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Walt Disney Presents",
+  "land": "Animation Courtyard",
+  "description": "By Walt Disney Presents in Animation Courtyard.",
+  "x": -146,
+  "y": -9.2,
+  "features": [],
+  "osmId": "node/13093256801"
+ },
+ {
+  "id": "hs-osm-node-6419360168",
+  "parkId": "hollywood-studios",
+  "name": "Restrooms near Woody's Lunch Box",
+  "land": "Toy Story Land",
+  "description": "By Woody's Lunch Box in Toy Story Land.",
+  "x": -257,
+  "y": -139,
+  "features": [],
+  "osmId": "node/6419360168"
+ },
+ {
+  "id": "ak-osm-way-296052516",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Anandapur Royal Ice Cream Truck",
+  "land": "Asia",
+  "description": "By Anandapur Royal Ice Cream Truck in Asia.",
+  "x": 206.5,
+  "y": 115.8,
+  "features": [],
+  "osmId": "way/296052516"
+ },
+ {
+  "id": "ak-osm-way-295918953",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Bradley Falls",
+  "land": "Discovery Island",
+  "description": "By Bradley Falls in Discovery Island.",
+  "x": -20.5,
+  "y": 127.2,
+  "features": [],
+  "osmId": "way/295918953"
+ },
+ {
+  "id": "ak-osm-way-519184111",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Colors of Mo'ara",
+  "land": "Pandora: The World of Avatar",
+  "description": "By Colors of Mo'ara in Pandora: The World of Avatar.",
+  "x": -95.1,
+  "y": -241.1,
+  "features": [],
+  "osmId": "way/519184111"
+ },
+ {
+  "id": "ak-osm-way-531166598",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Harambe Theatre",
+  "land": "Africa",
+  "description": "By Harambe Theatre in Africa.",
+  "x": -222,
+  "y": 7.9,
+  "features": [],
+  "osmId": "way/531166598"
+ },
+ {
+  "id": "ak-osm-way-295764839",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Isle of Java",
+  "land": "Discovery Island",
+  "description": "By Isle of Java in Discovery Island.",
+  "x": 72.8,
+  "y": -64.1,
+  "features": [
+   "changing-table"
+  ],
+  "osmId": "way/295764839"
+ },
+ {
+  "id": "ak-osm-way-235602561",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Maharajah Jungle Trek",
+  "land": "Asia",
+  "description": "By Maharajah Jungle Trek in Asia.",
+  "x": 88.5,
+  "y": 196.5,
+  "features": [],
+  "osmId": "way/235602561"
+ },
+ {
+  "id": "ak-osm-node-2996544842",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Mombassa Marketplace",
+  "land": "Africa",
+  "description": "By Mombassa Marketplace in Africa.",
+  "x": -144.6,
+  "y": 136,
+  "features": [],
+  "osmId": "node/2996544842"
+ },
+ {
+  "id": "ak-osm-node-2436713504",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Pizzafari",
+  "land": "Discovery Island",
+  "description": "By Pizzafari in Discovery Island.",
+  "x": -124.2,
+  "y": -14.7,
+  "features": [],
+  "osmId": "node/2436713504"
+ },
+ {
+  "id": "ak-osm-node-2436713508",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near The Oasis Exhibits",
+  "land": "Oasis",
+  "description": "By The Oasis Exhibits in Oasis.",
+  "x": -14.2,
+  "y": -238.1,
+  "features": [
+   "companion"
+  ],
+  "osmId": "node/2436713508"
+ },
+ {
+  "id": "ak-osm-way-295948761",
+  "parkId": "animal-kingdom",
+  "name": "Restrooms near Yak & Yeti Quality Beverages",
+  "land": "Asia",
+  "description": "By Yak & Yeti Quality Beverages in Asia.",
+  "x": 105,
+  "y": 167,
+  "features": [],
+  "osmId": "way/295948761"
+ }
+]

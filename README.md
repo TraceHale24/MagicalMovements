@@ -32,8 +32,11 @@ src/app/                    screens (Expo Router)
   rate/[id].tsx             rating form (modal)
 src/components/             ParkMap (real map on iOS/Android, drawn SVG map on web), Stars, FeatureChips
 src/data/
-  parks.ts                  walkway graphs for each park (nodes and edges, in meters)
-  mockBathrooms.ts          sample restrooms and seed ratings
+  parkMeta.ts               park names, colors, map origin, OSM outline id, entrance hint
+  parks.ts                  parks = parkMeta + the imported OSM paths
+  osm/<park>.json           walking paths, outline, entrance and lands (generated)
+  restrooms.json            restrooms (generated from OSM)
+  mockBathrooms.ts          restrooms + sample ratings for mock mode
   repository.ts             BathroomRepository interface (the data contract)
   mockRepository.ts         mock backend; your ratings persist on the device
   supabaseRepository.ts     Supabase backend
@@ -46,11 +49,32 @@ supabase/seed.sql           restrooms generated from the mock data
 ## Hooking up Supabase
 
 1. Create a Supabase project.
-2. In the SQL editor, run `supabase/migrations/0001_init.sql`, then `0002_api_grants.sql`, then `supabase/seed.sql`.
+2. In the SQL editor, run the files in `supabase/migrations/` in order (`0001`, `0002`, `0003`), then `supabase/seed.sql`.
 3. Copy `.env.example` to `.env` and fill in `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
 4. Restart `npx expo start --clear`. The app switches to Supabase automatically; no screen code changes.
 
-If you edit `mockBathrooms.ts`, run `npm run seed:sql` to regenerate `seed.sql`.
+## Park data from OpenStreetMap
+
+Walking paths and restrooms come from [OpenStreetMap](https://www.openstreetmap.org) (© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)). The app shows this credit under the map; keep it there.
+
+To refresh the data:
+
+```bash
+npm run import:osm   # downloads from the Overpass API, writes src/data/osm/*.json and src/data/restrooms.json
+npm run seed:sql     # regenerates supabase/seed.sql
+```
+
+Then run `seed.sql` in Supabase. It removes restrooms that are no longer in the data, along with their ratings.
+
+What the import does:
+- Keeps walking paths (footways, steps, pedestrian areas) and leaves out service roads, ride tracks and private paths.
+- Merges restrooms mapped as separate men's/women's points, skips portable and staff-only ones, and skips any more than 120 m from a guest path (backstage, or train-only like Rafiki's Planet Watch).
+- Names each restroom after the nearest attraction or restaurant, and takes its land from the land outlines in OSM.
+- Starts routing at the walkway nearest each park's entrance hint in `parkMeta.ts`.
+
+Restrooms you find missing or wrong are best fixed in OpenStreetMap itself, then re-imported.
+
+`npx tsx --tsconfig tsconfig.json scripts/dev/check-routing.ts` checks that every restroom is reachable from each entrance.
 
 The schema allows anonymous ratings for now. Once you add sign-in, change the `anyone can rate` policy to require `auth.uid()`.
 
@@ -62,15 +86,12 @@ The schema allows anonymous ratings for now. Once you add sign-in, change the `a
 
 ## Data caveats
 
-Restroom names, positions and the walkway graphs are **approximate sample data**. Before launch:
-
-- Verify each restroom's location, ideally by walking the parks and recording GPS points.
-- Refine the walkway nodes in `parks.ts` to match real paths. The park origins are real lat/lng, so GPS positions line up once the coordinates are accurate.
+- OpenStreetMap is community-maintained: a restroom may be missing, closed or slightly off. Spot-check in the parks before launch.
+- Ratings in mock mode are generated samples.
 - "Disney", the park names and related marks are Disney trademarks. Check the branding rules before publishing to the App Store or Google Play.
 
 ## Next steps
 
-- Import park walkways and restroom locations from OpenStreetMap so pins and routes match the real map.
 - Sign-in (Supabase Auth) to tie ratings to users and limit spam.
 - Live "line right now" reports that expire after about 30 minutes.
 - Builds for the stores with EAS: `npx eas-cli@latest build`.

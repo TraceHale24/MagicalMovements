@@ -1,15 +1,15 @@
 import { ComponentRef, useMemo, useRef, useState } from 'react';
 import { GestureResponderEvent, LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Circle, G, Line, Polyline, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Path, Polygon, Polyline, Rect, Text as SvgText } from 'react-native-svg';
 import { parkBounds } from '@/lib/geo';
 import { colors } from '@/lib/theme';
 import { Point } from '@/types';
 import { ParkMapProps } from './ParkMap.types';
 
-const PAD = 95; // meters of padding around the walkways
+const PAD = 40; // meters of padding around the park outline
 
 /**
- * Web version: a schematic map drawn from the walkway graph (react-native-maps has no web support).
+ * Web version: a drawn map of the park's OpenStreetMap paths (react-native-maps has no web support).
  * Tap empty space to drop your location; tap a pin to select it.
  */
 export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, onSetLocation, height = 320 }: ParkMapProps) {
@@ -30,8 +30,20 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
     return { scale, toScreen, toPark };
   }, [park, width, height]);
 
-  const byId = useMemo(() => new Map(park.nodes.map((n) => [n.id, n])), [park]);
   const s = view.toScreen;
+
+  // All path segments as one SVG path: far faster than thousands of <Line>s.
+  const pathsD = useMemo(() => {
+    const { nodes, edges } = park.graph;
+    let out = '';
+    for (let i = 0; i < edges.length; i += 2) {
+      const a = s({ x: nodes[2 * edges[i]], y: nodes[2 * edges[i] + 1] });
+      const b = s({ x: nodes[2 * edges[i + 1]], y: nodes[2 * edges[i + 1] + 1] });
+      out += `M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    }
+    return out;
+  }, [park, s]);
+  const outlinePts = useMemo(() => park.outline.map((p) => { const q = s(p); return `${q.x},${q.y}`; }).join(' '), [park, s]);
   const u = s(user);
 
   const handleTap = (locationX: number, locationY: number) => {
@@ -60,12 +72,9 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
         <Pressable onPress={handlePress} style={StyleSheet.absoluteFill}>
           <Svg width={width} height={height}>
             <Rect x={0} y={0} width={width} height={height} fill={park.accent} />
-            {/* Walkways */}
-            {park.edges.map(([a, b]) => {
-              const pa = s(byId.get(a)!);
-              const pb = s(byId.get(b)!);
-              return <Line key={`${a}-${b}`} x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y} stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" />;
-            })}
+            {/* Park outline and walking paths (OpenStreetMap) */}
+            <Polygon points={outlinePts} fill="#FFFFFF" fillOpacity={0.35} stroke={park.color} strokeOpacity={0.25} strokeWidth={1.5} />
+            <Path d={pathsD} stroke="#FFFFFF" strokeWidth={2.5} strokeLinecap="round" fill="none" />
             {/* Land labels */}
             {park.lands.map((l) => {
               const p = s(l);
@@ -77,7 +86,7 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
             })}
             {/* Entrance */}
             {(() => {
-              const e = s(byId.get(park.entranceNodeId)!);
+              const e = s(park.entrance);
               return <Rect x={e.x - 6} y={e.y - 6} width={12} height={12} rx={3} fill={park.color} />;
             })()}
             {/* Route */}
@@ -89,7 +98,6 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
                 strokeWidth={5}
                 strokeLinejoin="round"
                 strokeLinecap="round"
-                strokeDasharray="1 9"
               />
             )}
             {/* Restrooms */}

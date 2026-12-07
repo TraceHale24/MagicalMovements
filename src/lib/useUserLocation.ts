@@ -45,8 +45,7 @@ export function useUserLocation(park: Park) {
   }, [park]);
 
   return useMemo(() => {
-    const entrance = park.nodes.find((n) => n.id === park.entranceNodeId)!;
-    let point: Point = { x: entrance.x, y: entrance.y };
+    let point: Point = park.entrance;
     let source: LocationSource = 'simulated';
     if (manual) {
       point = manual;

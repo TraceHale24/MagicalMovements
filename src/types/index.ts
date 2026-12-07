@@ -11,9 +11,14 @@ export interface LatLng {
   longitude: number;
 }
 
-export interface WalkwayNode extends Point {
-  id: string;
-  label?: string;
+/**
+ * Walking paths of a park, imported from OpenStreetMap (scripts/import-osm.ts).
+ * Flat arrays keep the bundled JSON small: nodes = [x0, y0, x1, y1, ...] in meters,
+ * edges = [a0, b0, a1, b1, ...] as node indexes.
+ */
+export interface WalkGraph {
+  nodes: number[];
+  edges: number[];
 }
 
 export interface Park {
@@ -24,9 +29,9 @@ export interface Park {
   accent: string;
   icon: string; // Ionicons name
   origin: LatLng; // lat/lng of local (0,0)
-  entranceNodeId: string;
-  nodes: WalkwayNode[];
-  edges: [string, string][];
+  entrance: Point; // where routing starts when you're not in the park
+  graph: WalkGraph;
+  outline: Point[]; // park boundary, for the web map
   lands: { name: string; x: number; y: number }[];
 }
 
@@ -40,9 +45,9 @@ export interface Bathroom {
   description: string;
   x: number;
   y: number;
-  /** Walkway node this restroom's door connects to. */
-  nodeId: string;
   features: BathroomFeature[];
+  /** OpenStreetMap element this restroom came from, e.g. "node/123". */
+  osmId?: string;
 }
 
 export interface Rating {

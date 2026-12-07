@@ -68,7 +68,7 @@ export default function Home() {
         {repository.kind === 'mock' && (
           <View style={styles.note}>
             <Ionicons name="information-circle-outline" size={16} color={colors.muted} />
-            <Text style={styles.noteText}>Using sample data. Restroom locations are approximate until the Supabase database is connected.</Text>
+            <Text style={styles.noteText}>Using sample ratings. Connect the Supabase database to save real ones.</Text>
           </View>
         )}
       </ScrollView>

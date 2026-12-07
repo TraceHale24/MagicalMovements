@@ -38,7 +38,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "seed:sql": "tsx --tsconfig tsconfig.json scripts/generate-seed.ts",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "import:osm": "tsx --tsconfig tsconfig.json scripts/import-osm.ts"
   },
   "private": true
 }
