@@ -23,7 +23,8 @@ export function ParkSwitcher({ current }: { current: ParkId }) {
             key={p.id}
             accessibilityRole="button"
             accessibilityState={{ selected: on }}
-            onPress={() => !on && router.replace({ pathname: '/park/[parkId]', params: { parkId: p.id } })}
+            // Update this screen in place rather than opening a new one.
+            onPress={() => !on && router.setParams({ parkId: p.id, focus: undefined })}
             style={[styles.pill, on ? { backgroundColor: p.color, borderColor: p.color } : null]}
           >
             <Ionicons name={p.icon as keyof typeof Ionicons.glyphMap} size={14} color={on ? '#fff' : p.color} />

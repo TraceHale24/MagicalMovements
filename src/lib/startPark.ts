@@ -41,7 +41,11 @@ async function detectParkFromGps(): Promise<ParkId | null> {
   }
 }
 
-/** Park to open on launch: where you are now, else the last park you used, else none (show the picker). */
+/**
+ * Park to open on launch: where you are now, else the last park you used, else none (show the picker).
+ * The whole location check is capped, because a permission prompt or a stuck location service
+ * can otherwise leave launch waiting forever.
+ */
 export async function resolveStartPark(): Promise<ParkId | null> {
-  return (await detectParkFromGps()) ?? (await loadLastPark());
+  return (await withTimeout(detectParkFromGps(), 5000)) ?? (await loadLastPark());
 }

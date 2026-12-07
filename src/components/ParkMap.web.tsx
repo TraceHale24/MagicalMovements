@@ -1,10 +1,11 @@
 import { ComponentRef, useMemo, useRef, useState } from 'react';
 import { GestureResponderEvent, LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Circle, G, Path, Polygon, Polyline, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Path, Polygon, Polyline, Rect, Text as SvgText } from 'react-native-svg';
 import { parkBounds } from '@/lib/geo';
 import { colors } from '@/lib/theme';
 import { Point } from '@/types';
 import { ParkMapProps } from './ParkMap.types';
+import { PIN_SIZE, PIN_SIZE_SELECTED, RestroomPin } from './RestroomPin';
 
 const PAD = 40; // meters of padding around the park outline
 
@@ -100,23 +101,21 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
                 strokeLinecap="round"
               />
             )}
-            {/* Restrooms */}
-            {bathrooms.map((b) => {
-              const p = s(b);
-              const sel = b.id === selectedId;
-              return (
-                <G key={b.id}>
-                  <Circle cx={p.x} cy={p.y} r={sel ? 13 : 9} fill={sel ? colors.user : park.color} stroke="#fff" strokeWidth={2.5} />
-                  <SvgText x={p.x} y={p.y + (sel ? 4 : 3.5)} fontSize={sel ? 11 : 9} fontWeight="700" fill="#fff" textAnchor="middle">
-                    WC
-                  </SvgText>
-                </G>
-              );
-            })}
-            {/* You */}
-            <Circle cx={u.x} cy={u.y} r={16} fill={colors.user} opacity={0.18} />
-            <Circle cx={u.x} cy={u.y} r={7} fill={colors.user} stroke="#fff" strokeWidth={3} />
           </Svg>
+          {/* Restroom pins and you, drawn over the SVG; taps fall through to the hit-test above. */}
+          {bathrooms.map((b) => {
+            const p = s(b);
+            const sel = b.id === selectedId;
+            const half = (sel ? PIN_SIZE_SELECTED : PIN_SIZE) / 2;
+            return (
+              <View key={b.id} style={[styles.overlay, { left: p.x - half, top: p.y - half, zIndex: sel ? 2 : 1 }]}>
+                <RestroomPin color={park.color} selected={sel} />
+              </View>
+            );
+          })}
+          <View style={[styles.overlay, styles.userHalo, { left: u.x - 16, top: u.y - 16 }]}>
+            <View style={styles.userDot} />
+          </View>
         </Pressable>
       )}
     </View>
@@ -125,4 +124,10 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
 
 const styles = StyleSheet.create({
   wrap: { borderRadius: 18, overflow: 'hidden' },
+  overlay: { position: 'absolute', pointerEvents: 'none' },
+  userHalo: {
+    width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(28,126,214,0.18)',
+    alignItems: 'center', justifyContent: 'center', zIndex: 3,
+  },
+  userDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.user, borderWidth: 3, borderColor: '#fff' },
 });

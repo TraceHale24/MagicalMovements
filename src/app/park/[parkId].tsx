@@ -30,8 +30,8 @@ export default function ParkScreen() {
   const { parkId, focus } = useLocalSearchParams<{ parkId: string; focus?: string }>();
   const park = getPark(parkId);
   if (!park) return <Text style={{ padding: 20 }}>Park not found.</Text>;
-  // Keyed by park so switching parks starts with a fresh selection and sort.
-  return <ParkView key={park.id} park={park} focus={focus} />;
+  // Not keyed by park: switching parks updates this screen in place so the map can glide over.
+  return <ParkView park={park} focus={focus} />;
 }
 
 function ParkView({ park, focus }: { park: Park; focus?: string }) {
@@ -40,6 +40,13 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
   const [sort, setSort] = useState<SortMode>('fastest');
   const [filters, setFilters] = useState<BathroomFeature[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(focus ?? null);
+
+  // A new park starts with nothing selected (the fastest restroom is shown).
+  const [prevParkId, setPrevParkId] = useState(park.id);
+  if (park.id !== prevParkId) {
+    setPrevParkId(park.id);
+    setSelectedId(null);
+  }
 
   useEffect(() => {
     saveLastPark(park.id);
@@ -73,44 +80,55 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
 
   return (
     <>
-      <Stack.Screen options={{ title: park.name, headerTitleStyle: { color: park.color, fontWeight: '800' } }} />
+      <Stack.Screen
+        options={{
+          title: park.name,
+          headerTitleStyle: { color: park.color, fontWeight: '800' },
+          headerRight: () => (
+            <Pressable onPress={() => router.push('/overview')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Park overview: compare parks">
+              <Ionicons name="trophy-outline" size={22} color={park.color} />
+            </Pressable>
+          ),
+        }}
+      />
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
         <ParkSwitcher current={park.id} />
+        {/* The map stays mounted while a park's restrooms load, so switching parks is one smooth move. */}
+        <ParkMap
+          park={park}
+          bathrooms={bathrooms}
+          user={loc.point}
+          route={selected?.path}
+          selectedId={selected?.bathroom.id}
+          onSelect={setSelectedId}
+          onSetLocation={loc.setManual}
+        />
+
+        <Text style={styles.credit} onPress={() => Linking.openURL('https://www.openstreetmap.org/copyright')} accessibilityRole="link">
+          Paths and restrooms © OpenStreetMap contributors
+        </Text>
+
+        <View style={styles.locRow}>
+          <Ionicons name={loc.source === 'gps' ? 'navigate' : loc.source === 'manual' ? 'pin' : 'walk-outline'} size={14} color={colors.user} />
+          <Text style={styles.locText}>
+            {loc.source === 'gps' && 'Using your live location'}
+            {loc.source === 'manual' && 'Using the spot you tapped'}
+            {loc.source === 'simulated' && (loc.permission === 'denied' ? 'Location off: starting from the entrance' : "You're not in the park: starting from the entrance")}
+            {' · Tap the map to move'}
+          </Text>
+          {loc.source === 'manual' && (
+            <Pressable onPress={loc.clearManual} hitSlop={8}>
+              <Text style={styles.reset}>Reset</Text>
+            </Pressable>
+          )}
+        </View>
+
         {loading && !bathrooms.length ? (
-          <ActivityIndicator style={{ marginTop: 60 }} color={park.color} />
+          <ActivityIndicator style={{ marginTop: 40 }} color={park.color} />
         ) : error ? (
           <Text style={styles.error}>{`Couldn't load restrooms: ${error}`}</Text>
         ) : (
           <>
-            <ParkMap
-              park={park}
-              bathrooms={bathrooms}
-              user={loc.point}
-              route={selected?.path}
-              selectedId={selected?.bathroom.id}
-              onSelect={setSelectedId}
-              onSetLocation={loc.setManual}
-            />
-
-            <Text style={styles.credit} onPress={() => Linking.openURL('https://www.openstreetmap.org/copyright')} accessibilityRole="link">
-              Paths and restrooms © OpenStreetMap contributors
-            </Text>
-
-            <View style={styles.locRow}>
-              <Ionicons name={loc.source === 'gps' ? 'navigate' : loc.source === 'manual' ? 'pin' : 'walk-outline'} size={14} color={colors.user} />
-              <Text style={styles.locText}>
-                {loc.source === 'gps' && 'Using your live location'}
-                {loc.source === 'manual' && 'Using the spot you tapped'}
-                {loc.source === 'simulated' && (loc.permission === 'denied' ? 'Location off: starting from the entrance' : "You're not in the park: starting from the entrance")}
-                {' · Tap the map to move'}
-              </Text>
-              {loc.source === 'manual' && (
-                <Pressable onPress={loc.clearManual} hitSlop={8}>
-                  <Text style={styles.reset}>Reset</Text>
-                </Pressable>
-              )}
-            </View>
-
             {selected && (
               <Pressable
                 style={[styles.hero, { borderColor: park.color }]}

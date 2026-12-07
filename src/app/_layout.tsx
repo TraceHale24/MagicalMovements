@@ -21,6 +21,7 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="park/[parkId]" options={{ title: '' }} />
           <Stack.Screen name="bathroom/[id]" options={{ title: 'Restroom' }} />
+          <Stack.Screen name="overview" options={{ title: 'Park Overview' }} />
           <Stack.Screen name="rate/[id]" options={{ presentation: 'modal', title: 'Rate Restroom' }} />
         </Stack>
       </DataProvider>

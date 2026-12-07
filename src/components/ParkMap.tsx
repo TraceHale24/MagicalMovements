@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import MapView, { MapPressEvent, Marker, Polyline, Region } from 'react-native-maps';
 import { parkBounds, toLatLng, toLocal } from '@/lib/geo';
 import { colors } from '@/lib/theme';
 import { ParkMapProps } from './ParkMap.types';
+import { RestroomPin } from './RestroomPin';
 
 const PAD_M = 60; // meters of breathing room around the park's walkways
 
@@ -28,6 +29,15 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
     };
   }, [park]);
 
+  // Switching parks keeps this map on screen and glides the camera to the new park.
+  const mapRef = useRef<ComponentRef<typeof MapView>>(null);
+  const shownParkId = useRef(park.id);
+  useEffect(() => {
+    if (shownParkId.current === park.id) return;
+    shownParkId.current = park.id;
+    mapRef.current?.animateToRegion(initialRegion, 700);
+  }, [park.id, initialRegion]);
+
   const handleMapPress = (e: MapPressEvent) => {
     // Pressing a marker also reports a map press on some platforms; let the marker handle it.
     if (e.nativeEvent.action === 'marker-press') return;
@@ -37,6 +47,7 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
   return (
     <View style={[styles.wrap, { height }]}>
       <MapView
+        ref={mapRef}
         style={StyleSheet.absoluteFill}
         initialRegion={initialRegion}
         mapType={satellite ? 'hybrid' : 'standard'}
@@ -69,9 +80,7 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
               zIndex={sel ? 2 : 1}
               accessibilityLabel={b.name}
             >
-              <View style={[styles.pin, { backgroundColor: sel ? colors.user : park.color }, sel && styles.pinSelected]}>
-                <Text style={[styles.pinText, sel && { fontSize: 11 }]}>WC</Text>
-              </View>
+              <RestroomPin color={park.color} selected={sel} />
             </Marker>
           );
         })}
@@ -97,12 +106,6 @@ export function ParkMap({ park, bathrooms, user, route, selectedId, onSelect, on
 
 const styles = StyleSheet.create({
   wrap: { borderRadius: 18, overflow: 'hidden', backgroundColor: colors.border },
-  pin: {
-    width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
-    borderWidth: 2.5, borderColor: '#fff',
-  },
-  pinSelected: { width: 32, height: 32, borderRadius: 16 },
-  pinText: { color: '#fff', fontSize: 9, fontWeight: '800' },
   userHalo: { width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(28,126,214,0.2)', alignItems: 'center', justifyContent: 'center' },
   userDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.user, borderWidth: 3, borderColor: '#fff' },
   toggle: {

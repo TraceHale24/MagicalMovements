@@ -65,6 +65,19 @@ export default function Home() {
           })}
         </View>
 
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/overview')}
+          style={({ pressed }) => [styles.overview, { opacity: pressed ? 0.85 : 1 }]}
+        >
+          <Ionicons name="trophy" size={20} color="#F5B301" />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.overviewTitle}>Park Overview</Text>
+            <Text style={styles.overviewSub}>See which park has the best-rated restrooms</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
+
         {repository.kind === 'mock' && (
           <View style={styles.note}>
             <Ionicons name="information-circle-outline" size={16} color={colors.muted} />
@@ -85,6 +98,12 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontWeight: '800', color: colors.text, marginTop: 6, lineHeight: 36 },
   sub: { fontSize: 15, color: colors.muted, marginTop: 8, lineHeight: 21 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 24 },
+  overview: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16, padding: 16, borderRadius: 16,
+    backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border,
+  },
+  overviewTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
+  overviewSub: { fontSize: 13, color: colors.muted, marginTop: 2 },
   card: { flexGrow: 1, flexBasis: '45%', minHeight: 150, borderRadius: 20, padding: 16, justifyContent: 'flex-end' },
   iconBubble: { position: 'absolute', top: 16, left: 16, width: 40, height: 40, borderRadius: 20, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   cardTitle: { color: '#fff', fontSize: 18, fontWeight: '800' },
