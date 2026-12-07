@@ -85,9 +85,14 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
           title: park.name,
           headerTitleStyle: { color: park.color, fontWeight: '800' },
           headerRight: () => (
-            <Pressable onPress={() => router.push('/overview')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Park overview: compare parks">
-              <Ionicons name="trophy-outline" size={22} color={park.color} />
-            </Pressable>
+            <View style={styles.headerIcons}>
+              <Pressable onPress={() => router.push('/cats-favorites')} hitSlop={8} accessibilityRole="button" accessibilityLabel="Cat's Favorites">
+                <Ionicons name="heart-outline" size={22} color="#D6336C" />
+              </Pressable>
+              <Pressable onPress={() => router.push('/overview')} hitSlop={8} accessibilityRole="button" accessibilityLabel="Park overview: compare parks">
+                <Ionicons name="trophy-outline" size={22} color={park.color} />
+              </Pressable>
+            </View>
           ),
         }}
       />
@@ -202,6 +207,7 @@ function ParkView({ park, focus }: { park: Park; focus?: string }) {
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 48, gap: 12, maxWidth: 720, width: '100%', alignSelf: 'center' },
   error: { color: colors.bad, padding: 20 },
+  headerIcons: { flexDirection: 'row', alignItems: 'center', gap: 18 },
   credit: { fontSize: 10, color: colors.muted, textAlign: 'right', marginTop: -8, textDecorationLine: 'underline' },
   locRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: -4 },
   locText: { flex: 1, fontSize: 12, color: colors.muted },

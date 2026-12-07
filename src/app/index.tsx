@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.kicker}>MAGICAL MOVEMENTS</Text>
+        <Text style={styles.kicker}>{"CAT'S MAGICAL MOVEMENTS"}</Text>
         <Text style={styles.title}>Find the fastest restroom in the park.</Text>
         <Text style={styles.sub}>Pick your park to see every restroom, how people rate them, and the quickest way there.</Text>
 
@@ -74,6 +74,19 @@ export default function Home() {
           <View style={{ flex: 1 }}>
             <Text style={styles.overviewTitle}>Park Overview</Text>
             <Text style={styles.overviewSub}>See which park has the best-rated restrooms</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/cats-favorites')}
+          style={({ pressed }) => [styles.overview, { opacity: pressed ? 0.85 : 1 }]}
+        >
+          <Ionicons name="heart" size={20} color="#D6336C" />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.overviewTitle}>{"Cat's Favorites"}</Text>
+            <Text style={styles.overviewSub}>{"Cat's top restroom in every park, with reviews"}</Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.muted} />
         </Pressable>

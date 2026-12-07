@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Magical Movements",
+    "name": "Cat's Magical Movements",
     "slug": "magical-movements",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -29,7 +29,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Magical Movements uses your location to find the fastest route to a nearby restroom."
+          "locationWhenInUsePermission": "Cat's Magical Movements uses your location to find the fastest route to a nearby restroom."
         }
       ],
       "expo-font"

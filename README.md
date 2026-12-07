@@ -1,4 +1,4 @@
-# Magical Movements
+# Cat's Magical Movements
 
 An iOS and Android app (Expo / React Native) for finding and rating restrooms at Walt Disney World's four theme parks: Magic Kingdom, EPCOT, Hollywood Studios and Animal Kingdom.
 

@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { repository } from '@/data';
 import { PARK_IDS } from '@/data/parks';
-import { parkStats, ParkStats, rankParks } from '@/lib/parkStats';
+import { parkStats, rankParks } from '@/lib/parkStats';
 import { Bathroom, ParkId, RatingSummary } from '@/types';
 
 /** A version counter: bumping it makes every data hook refetch (e.g. after a new rating). */
@@ -45,23 +45,23 @@ export function useParkData(parkId: ParkId) {
   return { bathrooms: current, summaries, loading, error };
 }
 
-/** Every park's stats for the park overview, refetched whenever a rating is added. */
-export function useAllParkStats() {
+/** Every park's restrooms and rating summaries, refetched whenever a rating is added. */
+export function useAllParks() {
   const { version } = useDataVersion();
-  const [stats, setStats] = useState<ParkStats[] | null>(null);
+  const [parks, setParks] = useState<{ parkId: ParkId; bathrooms: Bathroom[]; summaries: Record<string, RatingSummary> }[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     Promise.all(
-      PARK_IDS.map(async (id) => {
-        const [b, s] = await Promise.all([repository.listBathrooms(id), repository.getRatingSummaries(id)]);
-        return parkStats(id, b, s);
+      PARK_IDS.map(async (parkId) => {
+        const [bathrooms, summaries] = await Promise.all([repository.listBathrooms(parkId), repository.getRatingSummaries(parkId)]);
+        return { parkId, bathrooms, summaries };
       }),
     )
       .then((all) => {
         if (cancelled) return;
-        setStats(rankParks(all));
+        setParks(all);
         setError(null);
       })
       .catch((e) => !cancelled && setError(String(e?.message ?? e)));
@@ -70,5 +70,15 @@ export function useAllParkStats() {
     };
   }, [version]);
 
+  return { parks, error };
+}
+
+/** Every park's stats for the park overview, best-rated first. */
+export function useAllParkStats() {
+  const { parks, error } = useAllParks();
+  const stats = useMemo(
+    () => (parks ? rankParks(parks.map((p) => parkStats(p.parkId, p.bathrooms, p.summaries))) : null),
+    [parks],
+  );
   return { stats, error };
 }
